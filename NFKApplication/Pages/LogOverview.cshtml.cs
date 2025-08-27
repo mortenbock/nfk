@@ -22,6 +22,7 @@ namespace NFKApplication.Pages
 
         public void OnGet()
         {
+            // There is no protection for this page? Anyone can get the logs?
             Logs = _logRepository
                 .GetLogs(50)
                 .Select(logDto => new Log

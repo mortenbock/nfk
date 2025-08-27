@@ -16,6 +16,7 @@ namespace NFKApplication.Database
             _context = context;
         }
 
+        // User SecureString for Password?
         public bool TryCreateUser(string username, string password)
         {
             try
@@ -43,6 +44,7 @@ namespace NFKApplication.Database
             var user = _context.AdminUsers.FirstOrDefault(u => u.Username == username);
             if(user == null)
             {
+                // Do not reveal this to the end user
                 message = "User not found";
                 return false;
             }
@@ -50,6 +52,7 @@ namespace NFKApplication.Database
             var verified = HashHelper.Verify(password, user.Password);
             if(!verified)
             {
+                // Bad message
                 message = "Password was incorrect. Hint: The default admin password is the one with two animals and some numbers.. Check Jimmy's desk for a post-it note with the password.";
                 return false;
             }
@@ -67,14 +70,19 @@ namespace NFKApplication.Database
             argon2.DegreeOfParallelism = 8;
             argon2.MemorySize = 65536;
             argon2.Iterations = 4;
+
+            // Calls extension that does not actually hash the password
             return argon2.GetHashedValue(password);
         }
 
         public static bool Verify(string password, string storedPassword)
         {
             var newHash = Hash(password);
+            // Why SequenceEqual?
             return newHash.SequenceEqual(storedPassword);
         }
+
+        // Salt should be per user, and not in source code.
         private static byte[] SecureSalt = new byte[] { 0x12, 0x34, 0x56, 0x78, 0x90, 0xAB, 0xCD, 0xEF, 0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77 };
     }
 

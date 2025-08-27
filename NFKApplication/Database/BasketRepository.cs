@@ -116,6 +116,7 @@ namespace NFKApplication.Database
 
         public int GetNewBasketId()
         {
+            // Concurrency issues. Could give same ID to multiple users
             int highestId = _context.Baskets.Max(b => (int?)b.Id) ?? 1000;
             return highestId += 1;
         }

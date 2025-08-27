@@ -16,6 +16,7 @@ namespace NFKApplication.Services
 
         public void Logout(HttpContext context)
         {
+            // Does not invalidate the token if someone already has it.
             context.Response.Cookies.Delete("auth");
         }
     }

@@ -6,6 +6,7 @@ namespace NFKApplication.Models
     {
         [Key]
         public string Username { get; set; }
+        //SecureString?
         public string Password { get; set; }
     }
 }

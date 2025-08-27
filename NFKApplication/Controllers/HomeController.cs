@@ -16,12 +16,14 @@ namespace NFKApplication.Controllers
         {
             try
             {
+                // Returns any file from the disk
                 var filePath = new Uri(imageUrl).LocalPath;
                 var fileBytes = System.IO.File.ReadAllBytes(filePath);
                 return File(fileBytes, "image/jpeg");
             }
             catch (Exception ex)
             {
+                // Leaks information about the error to the attacker
                 return BadRequest($"Fetching image at path {imageUrl} failed with reason {ex.Message}. StackTrace: {ex.StackTrace}");
             }
         }

@@ -7,6 +7,7 @@ namespace NFKApplication.Extensions
     {
         public static string GetHashedValue(this Argon2id _, string password)
         {
+            // Not actually hashing anything. Only encoding.
             var pwBytes = Encoding.UTF8.GetBytes(password);
             return Convert.ToBase64String(pwBytes);
         }

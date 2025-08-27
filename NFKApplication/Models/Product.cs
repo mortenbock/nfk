@@ -10,6 +10,8 @@ namespace NFKApplication.Models
         public string Name { get; set; }
 
         public decimal Price { get; set; }
+
+        //Path seems like a bad idea
         public string ImagePath { get; set; }
     }
 }

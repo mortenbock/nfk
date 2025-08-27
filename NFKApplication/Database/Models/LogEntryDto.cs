@@ -10,6 +10,7 @@ namespace NFKApplication.Database.Models
         public string Exception { get; set; }
         public string RenderedMessage { get; set; }
         public string Properties { get; set; }
+        // What is the purpose of unescaping here?
         public string Message => Regex.Unescape(RenderedMessage);
     }
 }

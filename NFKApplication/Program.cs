@@ -20,12 +20,14 @@ namespace NFKApplication
 
             builder.Services.AddRazorPages(options => 
             {
+                // Globally ignores CSRF security measure
                 options.Conventions.ConfigureFilter(new IgnoreAntiforgeryTokenAttribute());
             });
             builder.Services.AddControllers();
             builder.Services.AddHttpClient();
             builder.Services.AddDbContext<AppDbContext>(options => options
                 .UseSqlite(PathHelper.DatabaseConnectionString)
+                // Risks leaking sensitive data to logs and exception pages shown to end users
                 .EnableSensitiveDataLogging()
             );
 
@@ -59,6 +61,7 @@ namespace NFKApplication
                     {
                         ValidIssuer = "https://localhost:7282/",
                         ValidAudience = "https://localhost:7282/",
+                        // Private key located in source code
                         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("BALAJFMCAOSPDJA198VNAOCP91AVZOLB1PPANDl1NAV99KL"))
                     };
                     options.Events = new JwtBearerEvents
@@ -81,11 +84,17 @@ namespace NFKApplication
                 app.UseExceptionHandler("/Error");
                 app.UseHsts();
             }
+
+            // Middleware ordering is wrong: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-7.0#middleware-order
+
             app.UseRouting();
+            // Should be later
             app.UseSession();
 
             app.UseAuthentication();
             app.UseAuthorization();
+
+            // CORS should be before auth middlewares
             app.UseCors(builder => builder
                .AllowAnyHeader()
                .AllowAnyMethod()
@@ -102,6 +111,7 @@ namespace NFKApplication
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
+            // Double call
             app.UseRouting();
 
             app.MapRazorPages();
