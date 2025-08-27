@@ -5,6 +5,7 @@ using System.Text.Json;
 namespace NFKApplication.Extensions
 {
 
+    //What is this for? 
     public static class SessionExtensions
     {
         public static void Set<T>(this ISession session, string key, T value)

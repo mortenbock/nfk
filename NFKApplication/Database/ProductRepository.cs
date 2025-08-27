@@ -19,6 +19,7 @@ namespace NFKApplication.Database
             if (!sku.IsValidString())
                 throw new Exception("That's not allowed");
 
+            // SQL Injection problem
             return _context.Products
                         .FromSqlRaw($"SELECT * FROM Products WHERE Sku = '{sku}'")
                         .First();
@@ -26,6 +27,7 @@ namespace NFKApplication.Database
 
         public List<Product> GetAll()
         {
+            // SQL Injection problem, even from a config
             return _context.Products
                         .FromSqlRaw($"SELECT * FROM Products WHERE Sku != '{PathHelper.SecretMatSku}'")
                         .ToList();

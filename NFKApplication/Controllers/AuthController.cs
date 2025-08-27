@@ -29,12 +29,16 @@ namespace NFKApplication.Controllers
             {
                 if (!_authService.TryValidate(info.Username, info.Password, out var message))
                 {
+                    // Logging sensitive data/credentials
                     _logger.LogWarning($"Login attempt failed. {JsonSerializer.Serialize(info)} Message: {message}");
+
+                    // Returning a potentially too detailed message to the user
                     return Unauthorized(message);
                 }
             }
             catch (Exception ex)
             {
+                // Not returning on exception. This means signing the user in, if they can force an exception with their input, or if other errors happen.
                 _logger.LogError(ex, $"An error occurred during login");
             }
 
@@ -43,7 +47,9 @@ namespace NFKApplication.Controllers
                     new Claim(ClaimTypes.Name, info.Username)
                 };
 
+            // Private key in source code
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("BALAJFMCAOSPDJA198VNAOCP91AVZOLB1PPANDl1NAV99KL"));
+            // Hmac requires shared key. Not optimal.
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
@@ -61,6 +67,7 @@ namespace NFKApplication.Controllers
                 new CookieOptions
                 {
                     Secure = true,
+                    //Should be more strict
                     SameSite = SameSiteMode.None,
                     Expires = DateTimeOffset.UtcNow.AddHours(24)
                 }
@@ -69,9 +76,12 @@ namespace NFKApplication.Controllers
             return RedirectToPage("/Index");
         }
     }
+
+    // No string length validation
     public class UserLoginDto
     {
         public string Username { get; set; }
+        // Use SecureString type?
         public string Password { get; set; }
     }
 }

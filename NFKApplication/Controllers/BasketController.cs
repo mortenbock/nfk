@@ -55,6 +55,7 @@ namespace NFKApplication.Controllers
         public IActionResult FetchImage(string imageUrl)
         {
             using var client = new HttpClient();
+            // Allows client to make requests to any url from the server, and return the bytes to.
             var imageBytes = client.GetByteArrayAsync(imageUrl).Result;
             return File(imageBytes, "image/jpeg");
         }
@@ -62,9 +63,12 @@ namespace NFKApplication.Controllers
 
         public class AddToBasketRequest
         {
+            // Validate length
             public string Sku { get; set; } = string.Empty;
             public int Amount { get; set; } = 1;
         }
+
+        // Validate length of strings
         public class UpdateBasketInformationRequest
         {
             public string FirstName { get; set; } = string.Empty;

@@ -15,6 +15,7 @@ namespace NFKApplication.Services
 
         private int GetOrSetBasketId(HttpContext context)
         {
+            // We can't trust the cookie for ownership of the basket
             if (context.Request.Cookies.ContainsKey("BasketId"))
             {
                 if (int.TryParse(context.Request.Cookies["BasketId"], out var id))
